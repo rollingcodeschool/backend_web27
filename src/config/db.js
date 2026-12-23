@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 
-const MONGO_URI =
-  "mongodb+srv://web27:7i0EIBcyQc5jVjmv@cluster0.l1z9yvt.mongodb.net/web27_api";
+const MONGO_URI = process.env.MONGO_URI;
 
 export const dbConnect = async () => {
   try {
