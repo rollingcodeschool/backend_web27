@@ -95,4 +95,51 @@ const verifyEmail = async (req, res) => {
   }
 };
 
-export { getUsers, register, verifyEmail };
+const logIn = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email }).select("+password");
+
+    if (!user) {
+      return res.status(401).json({
+        ok: false,
+        message: "Credenciales incorrectas",
+      });
+    }
+
+    //Chequear que el password coincida
+    const isPasswordValid = user.comparePassword(password);
+
+    if (!isPasswordValid) {
+      return res.status(403).json({
+        ok: false,
+        message: "Credenciales incorrectas",
+      });
+    }
+
+    //Chequear si tiene el código verificado
+    if (!user.emailVerifed) {
+      return res.status(403).json({
+        ok: false,
+        message: "El email no está verificado",
+      });
+    }
+
+    //Generar token de verificación
+
+    //Guardar ese token en las cookies
+
+    return res.status(200).json({
+      ok: true,
+      message: "Login exitoso!!",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      ok: false,
+      error: error.message,
+    });
+  }
+};
+
+export { getUsers, register, verifyEmail, logIn };
